@@ -1,0 +1,53 @@
+{
+  "name": "pads-project",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5176",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.7.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react-router-dom": "^5.3.3",
+    "@types/three": "^0.185.4",
+    "cheerio": "^1.2.0",
+    "clsx": "^2.1.1",
+    "microcms-js-sdk": "^3.4.0",
+    "motion": "^12.42.2",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-hook-form": "^7.81.0",
+    "react-router-dom": "^7.18.2",
+    "simplebar": "^6.3.3",
+    "simplebar-react": "^3.3.2",
+    "swiper": "^14.0.7",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "prettier": "^3.9.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "vite-tsconfig-paths": "^6.1.1"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
+  }
+}

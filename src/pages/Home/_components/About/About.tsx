@@ -1,0 +1,90 @@
+import { Button } from '@/components/Button/Button';
+import { CustomSwiper } from '@/components/CustomSwiper/CustomSwiper';
+import { Title } from '@/components/Title/Title';
+import personImg from '@/assets/images/about/person-image.jpg';
+import about01 from '@/assets/images/about/image01.jpg';
+import about02 from '@/assets/images/about/image02.jpg';
+import about06 from '@/assets/images/about/image06.jpg';
+import about07 from '@/assets/images/about/image07.jpg';
+
+const mockDataB = [
+  {
+    id: "about-1",
+    imageSrc: about01,
+    title: "Haworthia obtusa variegata",
+     category: ["Photography"]
+  },
+  {
+    id: "about-2",
+    imageSrc: about02,
+    title: "Scindapsus 'Green Diamond'",
+     category: ["Photography"]
+  },
+  {
+    id: "about-7",
+    imageSrc: about07,
+    title: "Lepanthes tsubotae",
+    category: ["Photography"]
+  },
+  {
+    id: "about-6",
+    imageSrc: about06,
+    title: "Amethyst",
+    category: ["Photography"]
+  }
+];
+
+export function About() {
+  return (
+    <div id='about' className="w-full bg-transparent py-16 md:py-24 border-b border-neutral-200 dark:border-[#26313D]">
+      <div className="w-full flex flex-col lg:flex-row items-start gap-12 lg:gap-0">
+        
+        <div className="w-full px-4 md:px-8 xl:px-12 lg:w-6/12 lg:pr-8">
+          <Title Size="L" Title={"ABOUT\nME."} />
+
+          <div className="w-full flex flex-col sm:flex-row gap-8 mt-6 items-start">
+            
+
+            <div className="w-48 sm:w-5/12 flex flex-col items-start shrink-0">
+              <div className="w-full aspect-[184/226] rounded-xl overflow-hidden border border-neutral-100/60 bg-bg-secondary">
+                <img 
+                  src={personImg} 
+                  alt="UCHIDA NAOKI" 
+                  draggable="false" 
+                  className="w-full h-full object-cover" 
+                />
+              </div>
+              <p className="font-outfit font-normal tracking-widest text-xs text-left pt-3 w-full text-black">
+                UCHIDA NAOKI
+              </p>
+            </div>
+
+            <div className="w-full sm:w-7/12 flex flex-col justify-between items-start text-black dark:text-white min-h-[180px] sm:min-h-[226px]">
+              <div className="space-y-4">
+                <h3 className="font-noto font-black text-lg md:text-xl xl:text-2xl leading-snug tracking-tight">
+                  デザインと技術を大切にする<br />
+                  フロントエンドエンジニア
+                </h3>
+                <p className="font-noto text-xs md:text-sm text-black dark:text-white font-normal leading-relaxed">
+                  Web制作会社で5年間、コーダー・フロントエンドエンジニアとしてサイト制作に携わってきました。<br />
+                  デザインの意図を細部まで忠実に再現することを大切にしています。<br />
+                  現在はReactを中心に、デザインと技術の両面から価値ある体験を届けることを目指しています。
+                </p>
+              </div>
+              
+              <div className="pt-6 xl:pt-4">
+                <Button text="about me" link="/#about" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div className="w-full lg:w-6/12 overflow-hidden mt-4 lg:mt-0">
+          <CustomSwiper type="B" items={mockDataB} />  
+        </div>
+
+      </div>
+    </div>
+  );
+}
