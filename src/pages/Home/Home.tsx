@@ -13,7 +13,7 @@ import { Footer } from "@/components/Footer/Footer";
 export function Home() {
   const [, setWorks] = useState<WorksContent[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [, setIsLoaded] = useState<boolean>(false);
 
  useEffect(() => {
     client.get({
