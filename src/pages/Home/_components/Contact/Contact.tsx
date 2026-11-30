@@ -47,7 +47,7 @@ export function Contact() {
             </a>
 
             <a 
-              href="https://github.com" 
+              href="https://github.com/goo-works/" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex items-center gap-3 group cursor-pointer"
