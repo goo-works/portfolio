@@ -33,7 +33,7 @@ export function Contact() {
 
               <div className="font-outfit text-xs md:text-sm text-black dark:text-[#F5F5F3] group-hover:text-neutral-500 dark:group-hover:text-[#60a5fa] transition-colors duration-300">
                 <p className="font-bold tracking-widest text-[10px] text-neutral-400 dark:text-[#A6ADB5] uppercase mb-0.5">EMAIL</p>
-                <p className="font-medium tracking-wide">web.uchida0041@gmail.com</p>
+                <p className="font-medium tracking-wide">uchida.portfolio.contact@gmail.com</p>
               </div>
 
               <div className="w-4.5 h-4.5 flex-shrink-0 transform translate-x-0 opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all duration-300 ml-1">
@@ -63,7 +63,7 @@ export function Contact() {
 
               <div className="font-outfit text-xs md:text-sm text-black dark:text-[#F5F5F3] group-hover:text-neutral-500 dark:group-hover:text-[#60a5fa] transition-colors duration-300">
                 <p className="font-bold tracking-widest text-[10px] text-neutral-400 dark:text-[#A6ADB5] uppercase mb-0.5">GITHUB</p>
-                <p className="font-medium tracking-wide">github.com/naturexcode</p>
+                <p className="font-medium tracking-wide">https://github.com/goo-works/</p>
               </div>
 
               <div className="w-4.5 h-4.5 flex-shrink-0 transform translate-x-0 opacity-70 group-hover:translate-x-1 group-hover:opacity-100 transition-all duration-300 ml-1">
