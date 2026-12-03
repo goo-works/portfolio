@@ -46,7 +46,6 @@ export function WorksGrid({ items }: WorksGridProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {items.map((item) => {
           const hasImgError = imgErrors[item.id];
-          // ★ 3Dのパス（glbUrl）があれば3D表示、なければ画像フィールド（file.url）を表示
           const glbPath = item.glbUrl?.trim() || '';
           const imagePath = item.file?.url || item.eyeCatch?.url || '';
           const isGlb = Boolean(glbPath);
@@ -62,7 +61,6 @@ export function WorksGrid({ items }: WorksGridProps) {
               key={item.id}
               className="group flex flex-col rounded-2xl overflow-hidden bg-neutral-50/70 dark:bg-[#101923] border border-neutral-200/60 dark:border-[#26313D] transition-all duration-300 hover:border-neutral-300 dark:hover:border-[#3b4b5e]"
             >
-              {/* 上部：メディアエリア（画像 or 3Dビューワー） */}
               <div className="w-full aspect-square relative overflow-hidden bg-neutral-100 dark:bg-[#0B1219] select-none">
                 {isGlb ? (
                   <div className="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing">
@@ -115,14 +113,12 @@ export function WorksGrid({ items }: WorksGridProps) {
                   </div>
                 )}
 
-                {/* 3Dビューワー操作のヒントバッジ（左上） */}
                 {isGlb && (
                   <span className="absolute top-3 left-3 z-10 pointer-events-none font-outfit text-[9px] font-black px-2 py-0.5 rounded-md bg-black/60 text-white backdrop-blur-sm tracking-widest uppercase">
                     3D / DRAG
                   </span>
                 )}
 
-                {/* プロジェクトタイプバッジ（右上） */}
                 {projectTypeLabel && (
                   <span className="absolute top-3 right-3 z-10 pointer-events-none font-outfit text-[9px] font-bold px-2 py-0.5 rounded-md bg-white/85 dark:bg-[#162230]/85 text-neutral-600 dark:text-[#D1D5DB] border border-neutral-200/50 dark:border-[#26313D] backdrop-blur-sm tracking-wider uppercase">
                     {projectTypeLabel}
@@ -130,7 +126,6 @@ export function WorksGrid({ items }: WorksGridProps) {
                 )}
               </div>
 
-              {/* 下部：テキスト＆使用ソフト情報エリア */}
               <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div>
                   <h3 className="font-outfit text-sm md:text-base font-black text-neutral-900 dark:text-[#F5F5F3] tracking-tight leading-snug">
@@ -143,7 +138,6 @@ export function WorksGrid({ items }: WorksGridProps) {
                   )}
                 </div>
 
-                {/* 使用ソフト（tools）タグ */}
                 {toolsList.length > 0 && (
                   <div className="flex flex-wrap gap-1 pt-2 border-t border-neutral-200/50 dark:border-[#26313D]/80">
                     {toolsList.map((tool, idx) => (

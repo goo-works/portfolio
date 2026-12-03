@@ -1,4 +1,3 @@
-import { Button } from '@/components/Button/Button';
 import { CustomSwiper } from '@/components/CustomSwiper/CustomSwiper';
 import { Title } from '@/components/Title/Title';
 import personImg from '@/assets/images/about/person-image.jpg';
