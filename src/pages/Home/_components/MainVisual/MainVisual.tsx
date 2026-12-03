@@ -24,20 +24,26 @@ export function MainVisual({ isLoaded = true }: MainVisualProps) {
                 心地よいデジタル体験を作る
               </p>
                             
-              <h1 className={`font-bebas pt-4 tracking-tighter transition-opacity ease-in-out duration-500 delay-800 mt-0 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-                <span className="text-black dark:text-white text-[5.9rem] xl:text-[210px] block h-auto leading-[0.8]">
+              <h1
+                className={`font-bebas pt-4 tracking-tighter transition-opacity ease-in-out duration-500 delay-800 mt-0 w-full overflow-hidden ${
+                  isLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <span className="text-black dark:text-white text-[31vw] xl:text-[210px] block leading-[0.78] whitespace-nowrap">
                   DESIGN
                 </span>
-                <span className="text-black dark:text-white text-[4.9rem] xl:text-[156px] block leading-[0.8] ">
+                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   MEETS
                 </span>
-                <span className="text-black dark:text-white text-[4.9rem] xl:text-[156px] block leading-[0.8] ">
+                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   FRONTEND
                 </span>
-                <span className="text-black dark:text-white text-[4.9rem] xl:text-[156px] block leading-[0.8] ">
+                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   ENGINEERING.
                 </span>
               </h1>
+
+
 
               <p className={`text-xs md:text-sm text-black dark:text-white font-normal leading-relaxed max-w-md mt-6 md:mt-8 transition-opacity ease-in-out duration-500 delay-1200 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
                 一つひとつのUIやアニメーション、余白にこだわり、<br />

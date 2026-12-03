@@ -83,7 +83,7 @@ export function Header({ isLoaded = true }: HeaderProps) {
 
           <Logo />
 
-          <div className='flex items-center gap-20 pr-20 md:pr-22 xl:pr-24'>
+          <div className='flex items-center gap-0 sm:gap-20 pr-20 xs:pr-10'>
 
 
             <div className="toggleSection">

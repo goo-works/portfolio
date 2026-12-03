@@ -12,57 +12,11 @@ import { WorksGrid } from '@/components/WorksGrid/WorksGrid';
 import { Footer } from '@/components/Footer/Footer';
 import CustomScrollArea from '@/components/CustomScrollArea/CustomScrollArea';
 
-export const mockGridItems2: WorksContent[] = [
-  {
-    id: "grid-01",
-    title: "MPL.",
-    subTitle: "写真のフチと傾きで魅せる、どこか懐かしくも新しいポラロイド風のエディトリアル表現。",
-    content: "",
-    publishedAt: "2026-10-29T00:00:00.000Z",
-    linkType: "img",
-    eyeCatch: {
-      url: "/src/assets/logo/MPL_logo.jpg"
-    }
-  },
-];
-
-export const mockGridItems: WorksContent[] = [
-  {
-    id: "grid-01",
-    title: "MONSTERA AUREA",
-    subTitle: "写真のフチと傾きで魅せる、どこか懐かしくも新しいポラロイド風のエディトリアル表現。",
-    content: "",
-    publishedAt: "2026-10-29T00:00:00.000Z",
-    linkType: "blender",
-    category: [
-      { itemText: "Photography" },
-      { itemText: "ArtDirection" }
-    ],
-    eyeCatch: {
-      url: "/src/assets/modeling/monstera.glb"
-    }
-  },
-  {
-    id: "grid-02",
-    title: "AROCASIA BLACK VELVET",
-    subTitle: "Blenderでモデリングした立体的なワイヤーフレームをそのままビューポートに投影。",
-    content: "",
-    publishedAt: "2026-10-28T00:00:00.000Z",
-    linkType: "blender",
-    category: [
-      { itemText: "Blender" },
-      { itemText: "3D-Modeling" }
-    ],
-    eyeCatch: {
-      url: "/src/assets/modeling/alocasia.glb"
-    }
-  },
-];
-
 export function WorksDetail() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const [work, setWork] = useState<WorksContent | null>(null);
+  const [gridItems, setGridItems] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
@@ -78,19 +32,28 @@ export function WorksDetail() {
   useEffect(() => {
     if (!id) return;
 
-    client.get({
-      endpoint: 'works',
-      contentId: id,     
-    })
-    .then((res: WorksContent) => {
-      setWork(res);
-    })
-    .catch((err: unknown) => {
-      console.error("実績内容取得エラー:", err);
-    })
-    .finally(() => {
-      setLoading(false);
-    });
+    Promise.all([
+      client.get({
+        endpoint: 'works',
+        contentId: id,
+      }),
+      client.get({
+        endpoint: 'grid',
+        queries: { limit: 100 },
+      }),
+    ])
+      .then(([workRes, gridRes]) => {
+        console.log("親記事(works):", workRes.linkType);
+        console.log("子一覧(grid):", gridRes.contents);
+        setWork(workRes);
+        setGridItems(gridRes.contents || []);
+      })
+      .catch((err: unknown) => {
+        console.error("実績内容取得エラー:", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, [id]);
 
   if (loading) {
@@ -256,7 +219,7 @@ export function WorksDetail() {
                                   {item.name !== 'h2' && '- '} {item.text}
                                 </Link>
                               </li>
- );
+                            );
                           })}
                         </ul>
                       </nav>
@@ -266,7 +229,7 @@ export function WorksDetail() {
               )}
             </div>
 
-            <div className="w-full lg:w-8/12">
+                        <div className="w-full lg:w-8/12">
               <div className="bg-white dark:bg-[#162230] rounded-2xl border border-neutral-100 dark:border-[#26313D] p-6 sm:p-8 md:p-10 xl:p-12 w-full transition-colors duration-300">
                 <div className="w-full">
 
@@ -308,12 +271,25 @@ export function WorksDetail() {
                   )}
 
                   {work.linkType && work.linkType.includes("blender") && (
-                    <WorksGrid items={mockGridItems} />
+                    <WorksGrid
+                      items={gridItems.filter(
+                        (item) =>
+                          Array.isArray(item.category) &&
+                          item.category.some((c: string) => c.toLowerCase() === "blender")
+                      )}
+                    />
                   )}
 
-                  {work.linkType && work.linkType.includes("card") && (
-                    <WorksGrid items={mockGridItems2} />
+                  {work.linkType && work.linkType.includes("logo") && (
+                    <WorksGrid
+                      items={gridItems.filter(
+                        (item) =>
+                          Array.isArray(item.category) &&
+                          item.category.some((c: string) => c.toLowerCase() === "logo")
+                      )}
+                    />
                   )}
+
 
                 </div>
               </div>

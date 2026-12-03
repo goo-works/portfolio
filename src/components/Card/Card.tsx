@@ -124,7 +124,7 @@ export function Card(props: CardProps) {
           )}
         </div>
 
-        <div className="flex-1 flex flex-col justify-between p-4 xl:p-8 min-h-[273px]">
+        <div className="flex-1 flex flex-col justify-between p-4 xl:p-8 min-h-[200px] md:min-h-[273px]">
           <div className="space-y-3">
             <h3 className="font-outfit text-base md:text-lg font-black text-black dark:text-[#F5F5F3] tracking-tight leading-snug group-hover:text-neutral-500 dark:group-hover:text-[#60a5fa] transition-colors duration-300">
               {item.title}

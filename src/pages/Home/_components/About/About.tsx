@@ -71,10 +71,6 @@ export function About() {
                   現在はReactを中心に、デザインと技術の両面から価値ある体験を届けることを目指しています。
                 </p>
               </div>
-              
-              <div className="pt-6 xl:pt-4">
-                <Button text="about me" link="/#about" />
-              </div>
             </div>
 
           </div>

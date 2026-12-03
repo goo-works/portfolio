@@ -20,7 +20,7 @@ export function Button({ text, link }: ButtonProps) {
         {text}
       </span>
 
-      <span className="flex items-center justify-center w-10 h-10 bg-black dark:bg-white rounded-full transition-colors duration-300 ease-out group-hover:bg-green">
+      <span className="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 bg-black dark:bg-white rounded-full transition-colors duration-300 ease-out group-hover:bg-green">
         {isDarkMode ? (
           <img 
             src={arrowIconBlack} 
