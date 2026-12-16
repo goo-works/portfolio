@@ -1,18 +1,12 @@
 import { CustomSwiper } from '@/components/CustomSwiper/CustomSwiper';
 import { Title } from '@/components/Title/Title';
 import personImg from '@/assets/images/about/person-image.jpg';
-import about01 from '@/assets/images/about/image01.jpg';
+import about05 from '@/assets/images/about/image05.jpg';
 import about02 from '@/assets/images/about/image02.jpg';
 import about06 from '@/assets/images/about/image06.jpg';
-import about07 from '@/assets/images/about/image07.jpg';
+import about08 from '@/assets/images/about/image08.jpg';
 
 const mockDataB = [
-  {
-    id: "about-1",
-    imageSrc: about01,
-    title: "Haworthia obtusa variegata",
-     category: ["Photography"]
-  },
   {
     id: "about-2",
     imageSrc: about02,
@@ -20,8 +14,14 @@ const mockDataB = [
      category: ["Photography"]
   },
   {
-    id: "about-7",
-    imageSrc: about07,
+    id: "about-5",
+    imageSrc: about05,
+    title: "Macodes petola",
+    category: ["Photography"]
+  },
+  {
+    id: "about-8",
+    imageSrc: about08,
     title: "Lepanthes tsubotae",
     category: ["Photography"]
   },

@@ -29,19 +29,20 @@ export function MainVisual({ isLoaded = true }: MainVisualProps) {
                   isLoaded ? 'opacity-100' : 'opacity-0'
                 }`}
               >
-                <span className="text-black dark:text-white text-[31vw] xl:text-[210px] block leading-[0.78] whitespace-nowrap">
+                <span className="text-black dark:text-white text-[31vw] md:text-[15vw] xl:text-[210px] block leading-[0.78] whitespace-nowrap">
                   DESIGN
                 </span>
-                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
+                <span className="text-black dark:text-white text-[18.8vw] md:text-[9.2vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   MEETS
                 </span>
-                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
+                <span className="text-black dark:text-white text-[18.8vw] md:text-[9.2vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   FRONTEND
                 </span>
-                <span className="text-black dark:text-white text-[18.8vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
+                <span className="text-black dark:text-white text-[18.8vw] md:text-[9.2vw] xl:text-[156px] block leading-[0.78] whitespace-nowrap">
                   ENGINEERING.
                 </span>
               </h1>
+
 
 
 
