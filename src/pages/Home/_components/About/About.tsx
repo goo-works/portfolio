@@ -8,12 +8,6 @@ import about08 from '@/assets/images/about/image08.jpg';
 
 const mockDataB = [
   {
-    id: "about-2",
-    imageSrc: about02,
-    title: "Scindapsus 'Green Diamond'",
-     category: ["Photography"]
-  },
-  {
     id: "about-5",
     imageSrc: about05,
     title: "Macodes petola",
@@ -24,6 +18,12 @@ const mockDataB = [
     imageSrc: about08,
     title: "Lepanthes tsubotae",
     category: ["Photography"]
+  },
+    {
+    id: "about-2",
+    imageSrc: about02,
+    title: "Scindapsus 'Green Diamond'",
+     category: ["Photography"]
   },
   {
     id: "about-6",
