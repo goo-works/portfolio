@@ -79,8 +79,8 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="absolute bottom-[-180px] right-[-180px] xl:bottom-[-10px] xl:right-[-80px] md:static w-full md:w-6/12 flex justify-center z-10 mt-8 md:mt-0 pointer-events-none">
-          <div className="w-10/12 md:w-8/12 h-auto right-[-220px] bottom-[-130px] rotate-[16deg]">
+        <div className="absolute bottom-[-80px] right-[-110px] xl:bottom-[-10px] xl:right-[-80px] md:static w-full md:w-6/12 flex justify-center z-10 mt-8 md:mt-0 pointer-events-none">
+          <div className="w-10/12 md:w-8/12 h-auto">
             <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain" draggable="false" />
           </div>
         </div>

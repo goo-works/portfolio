@@ -36,6 +36,8 @@ export function Home() {
       }, 200);
     });
   }, []);
+
+  
   
   if (loading) {
     return <Loading />;
