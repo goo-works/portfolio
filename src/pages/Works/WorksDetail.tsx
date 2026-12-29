@@ -1,60 +1,35 @@
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { client } from '@/libs/microcms';
 import { Title } from '@/components/Title/Title';
 import { Header } from '@/components/Header/Header';
 import { Contact } from '@/pages/Home/_components/Contact/Contact';
 import { Loading } from '@/components/Loading/Loading';
-import * as cheerio from 'cheerio';
-import { useUI } from '@/context/UIContext';
-import type { WorksContent } from '@/types/works';
 import { WorksGrid } from '@/components/WorksGrid/WorksGrid';
 import { Footer } from '@/components/Footer/Footer';
+import { NotFoundView } from '@/components/NotFoundView/NotFoundView';
 import CustomScrollArea from '@/components/CustomScrollArea/CustomScrollArea';
+import { useUI } from '@/context/UIContext';
+import { useWorksDetail } from '@/hooks/useWorksDetail';
+
+const TOC_INDENT_STYLES: Record<string, { className: string; paddingLeft?: string }> = {
+  h2: { className: 'font-black text-[#222222] dark:text-[#F5F5F3]' },
+  h3: { className: 'text-[0.8rem] text-[#525252] dark:text-[#D1D5DB]', paddingLeft: '0.75rem' },
+  h4: { className: 'text-[0.75rem] text-[#737373] dark:text-[#A6ADB5]', paddingLeft: '1.5rem' },
+  h5: { className: 'text-[0.75rem] text-[#a3a3a3] dark:text-[#A6ADB5]/70', paddingLeft: '2.25rem' },
+};
 
 export function WorksDetail() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
-  const [work, setWork] = useState<WorksContent | null>(null);
-  const [gridItems, setGridItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
-
   const { formatRelativeTime } = useUI();
 
+  const { work, gridItems, loading, processedContent, toc, extractedPalettes } = useWorksDetail(id);
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 200);
+    const timer = setTimeout(() => setIsLoaded(true), 200);
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    if (!id) return;
-
-    Promise.all([
-      client.get({
-        endpoint: 'works',
-        contentId: id,
-      }),
-      client.get({
-        endpoint: 'grid',
-        queries: { limit: 100 },
-      }),
-    ])
-      .then(([workRes, gridRes]) => {
-        console.log("親記事(works):", workRes.linkType);
-        console.log("子一覧(grid):", gridRes.contents);
-        setWork(workRes);
-        setGridItems(gridRes.contents || []);
-      })
-      .catch((err: unknown) => {
-        console.error("実績内容取得エラー:", err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  }, [id]);
 
   if (loading) {
     return <Loading />;
@@ -62,117 +37,54 @@ export function WorksDetail() {
 
   if (!work) {
     return (
-      <div className="w-full min-h-screen bg-transparent flex flex-col justify-between">
-        <div className="w-full">
-          
-          <div className="w-full px-4 md:px-8 xl:px-12">
-            <Header isLoaded={isLoaded} />
-          </div>
-
-          <div className="w-full px-4 md:px-8 xl:px-12 py-12 md:py-48 flex flex-col items-start max-w-2xl">
-            <Title 
-              Size="M"
-              Title={"404\nNOT FOUND."}
-              Text="お探しの制作実績は、削除されたかURLが変更された可能性があります。"
-            />
-
-            <div className="pl-1 pt-2">
-              <Link 
-                to="/" 
-                className="group inline-flex items-center font-outfit text-xs font-bold tracking-widest text-black dark:text-[#F5F5F3] border-b border-black dark:border-[#F5F5F3] pb-1 uppercase transition-colors duration-300 hover:text-neutral-400 dark:hover:text-[#60a5fa] hover:border-neutral-400 dark:hover:border-[#60a5fa]"
-              >
-                BACK TO TOP
-                <svg className="w-3 h-3 ml-2 transition-transform duration-300 transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-
-        </div>
-
-        <Contact />
-        <Footer />
-      </div>
+      <NotFoundView
+        isLoaded={isLoaded}
+        message="お探しの制作実績は、削除されたかURLが変更された可能性があります。"
+      />
     );
   }
 
-  const dateTimestamp = Date.parse(work.publishedAt);
-  const displayDate = formatRelativeTime(dateTimestamp);
-
-  const $ = cheerio.load(work.content || '');
-  const toc: { id: string; text: string; name: string }[] = [];
-  
-  $('h2, h3, h4, h5').each((index, element) => {
-    const text = $(element).text(); 
-    const headingId = `heading-${index}`;   
-    $(element).attr('id', headingId);
-
-    toc.push({
-      id: headingId,
-      text: text,
-      name: element.name, 
-    });
-  });
-
-  const processedContent = $.html();
-
-  const extractedPalettes: { color: string; name: string }[] = [];
-  
-  Object.keys(work).forEach((key) => {
-    const value = work[key];
-    if (Array.isArray(value)) {
-      value.forEach((item: any) => {
-        if (item && typeof item === 'object') {
-          const color = item.color || item.colorCode || item.code || '';
-          const name = item['color-name'] || item.colorName || item.name || '';
-          
-          if (color && color.startsWith('#')) {
-            extractedPalettes.push({
-              color: color,
-              name: name || 'Untitled'
-            });
-          }
-        }
-      });
-    }
-  });
+  const displayDate = formatRelativeTime(Date.parse(work.publishedAt));
 
   return (
     <div className="w-full min-h-screen bg-transparent flex flex-col justify-between">
       <div className="w-full">
-        
         <div className="w-full px-4 md:px-8 xl:px-12">
           <Header isLoaded={isLoaded} />
         </div>
 
-        <div className={`w-full px-4 md:px-8 xl:px-12 py-16 md:py-24 transition-opacity ease-in-out duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
-
+        <div
+          className={`w-full px-4 md:px-8 xl:px-12 py-16 md:py-24 transition-opacity ease-in-out duration-700 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
           <div className="w-full flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
-            
+            {/* 左カラム（タイトル・カテゴリ・目次） */}
             <div className="w-full lg:w-4/12 lg:sticky lg:top-8 space-y-8">
-
-              <div className="w-full lg:hidden">
-                {work.eyeCatch && (
-                  <div className="rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] w-full relative">
-                    <img src={work.eyeCatch.url} alt={work.title} className="w-full h-full object-cover" draggable="false" />
-                  </div>
-                )}
-              </div>
+              {work.eyeCatch && (
+                <div className="w-full lg:hidden rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] relative">
+                  <img
+                    src={work.eyeCatch.url}
+                    alt={work.title}
+                    className="w-full h-full object-cover"
+                    draggable="false"
+                  />
+                </div>
+              )}
 
               <div className="space-y-4">
                 <Title
                   Size="L"
-                  Title={work.title} 
+                  Title={work.title}
                   TitleLanguage="JN"
                   Text={`公開日: ${displayDate}`}
                   date={true}
-                  ButtonText="BACK TO WORKS" 
+                  ButtonText="BACK TO WORKS"
                   Link="/"
                 />
 
                 <div className="flex flex-wrap gap-1.5 pt-2">
-                  {work.category && work.category.slice(0, 3).map((cat: any, idx: number) => {
+                  {work.category?.slice(0, 3).map((cat, idx) => {
                     const text = typeof cat === 'object' && cat !== null ? cat.itemText : cat;
                     return (
                       <span
@@ -196,24 +108,15 @@ export function WorksDetail() {
                       <nav className="p-5">
                         <ul className="space-y-3 text-xs md:text-sm">
                           {toc.map((item) => {
-                            let levelClass = "font-black text-[#222222] dark:text-[#F5F5F3]";
-                            let paddingStyle: React.CSSProperties = {};
-
-                            if (item.name === 'h3') {
-                              levelClass = "text-[0.8rem] text-[#525252] dark:text-[#D1D5DB]";
-                              paddingStyle = { paddingLeft: '0.75rem' };
-                            } else if (item.name === 'h4') {
-                              levelClass = "text-[0.75rem] text-[#737373] dark:text-[#A6ADB5]";
-                              paddingStyle = { paddingLeft: '1.5rem' };
-                            } else if (item.name === 'h5') {
-                              levelClass = "text-[0.75rem] text-[#a3a3a3] dark:text-[#A6ADB5]/70";
-                              paddingStyle = { paddingLeft: '2.25rem' };
-                            }
-
+                            const styleConfig = TOC_INDENT_STYLES[item.name] || TOC_INDENT_STYLES.h2;
                             return (
-                              <li key={item.id} className={`leading-relaxed ${levelClass}`} style={paddingStyle}>
-                                <Link 
-                                  to={`${location.pathname}#${item.id}`} 
+                              <li
+                                key={item.id}
+                                className={`leading-relaxed ${styleConfig.className}`}
+                                style={{ paddingLeft: styleConfig.paddingLeft }}
+                              >
+                                <Link
+                                  to={`${location.pathname}#${item.id}`}
                                   className="hover:text-neutral-400 dark:hover:text-[#60a5fa] block transition-colors duration-200"
                                 >
                                   {item.name !== 'h2' && '- '} {item.text}
@@ -229,72 +132,77 @@ export function WorksDetail() {
               )}
             </div>
 
-                        <div className="w-full lg:w-8/12">
+            {/* 右カラム（メインコンテンツ） */}
+            <div className="w-full lg:w-8/12">
               <div className="bg-white dark:bg-[#162230] rounded-2xl border border-neutral-100 dark:border-[#26313D] p-6 sm:p-8 md:p-10 xl:p-12 w-full transition-colors duration-300">
-                <div className="w-full">
+                {work.eyeCatch && (
+                  <div className="w-full hidden lg:block rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] relative">
+                    <img
+                      src={work.eyeCatch.url}
+                      alt={work.title}
+                      className="w-full h-full object-cover"
+                      draggable="false"
+                    />
+                  </div>
+                )}
 
-                  <div className="w-full hidden lg:block">
-                    {work.eyeCatch && (
-                      <div className="rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] w-full relative">
-                        <img src={work.eyeCatch.url} alt={work.title} className="w-full h-full object-cover" draggable="false" />
+                {work.linkType?.includes('normal') && (
+                  <>
+                    {extractedPalettes.length > 0 && (
+                      <div className="mb-10 w-full pb-8 border-b border-neutral-100 dark:border-[#26313D]">
+                        <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                          COLOR PALETTE
+                        </h3>
+                        <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-4 w-full">
+                          {extractedPalettes.map((palette, i) => (
+                            <div
+                              key={i}
+                              className="flex flex-col items-start bg-bg-secondary dark:bg-[#101923] p-3 rounded-xl border border-neutral-100/40 dark:border-[#26313D] transition-colors"
+                            >
+                              <div
+                                className="w-full aspect-square rounded-lg border border-neutral-200/40 dark:border-[#26313D] mb-2"
+                                style={{ backgroundColor: palette.color }}
+                              />
+                              <p className="font-outfit text-[10px] font-black text-black dark:text-[#F5F5F3] truncate w-full tracking-wide uppercase">
+                                {palette.name}
+                              </p>
+                              <p className="font-outfit text-[9px] text-neutral-400 dark:text-[#A6ADB5] font-bold tracking-widest mt-0.5 uppercase">
+                                {palette.color}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     )}
-                  </div>
 
-                  {work.linkType && work.linkType.includes("normal") && (
-                    <>
-                      {extractedPalettes.length > 0 && (
-                        <div className="mb-10 w-full pb-8 border-b border-neutral-100 dark:border-[#26313D]">
-                          <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
-                            COLOR PALETTE
-                          </h3>
-                          <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-4 w-full">
-                            {extractedPalettes.map((palette, i) => (
-                              <div key={i} className="flex flex-col items-start bg-bg-secondary dark:bg-[#101923] p-3 rounded-xl border border-neutral-100/40 dark:border-[#26313D] transition-colors">
-                                <div 
-                                  className="w-full aspect-square rounded-lg border border-neutral-200/40 dark:border-[#26313D] mb-2 shadow-none"
-                                  style={{ backgroundColor: palette.color }}
-                                />
-                                <p className="font-outfit text-[10px] font-black text-black dark:text-[#F5F5F3] truncate w-full tracking-wide uppercase">{palette.name}</p>
-                                <p className="font-outfit text-[9px] text-neutral-400 dark:text-[#A6ADB5] font-bold tracking-widest mt-0.5 uppercase">{palette.color}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      <div 
-                        className="blog-rich-text w-full"
-                        dangerouslySetInnerHTML={{ __html: processedContent }}
-                      />
-                    </>
-                  )}
-
-                  {work.linkType && work.linkType.includes("blender") && (
-                    <WorksGrid
-                      items={gridItems.filter(
-                        (item) =>
-                          Array.isArray(item.category) &&
-                          item.category.some((c: string) => c.toLowerCase() === "blender")
-                      )}
+                    <div
+                      className="blog-rich-text w-full"
+                      dangerouslySetInnerHTML={{ __html: processedContent }}
                     />
-                  )}
+                  </>
+                )}
 
-                  {work.linkType && work.linkType.includes("logo") && (
-                    <WorksGrid
-                      items={gridItems.filter(
-                        (item) =>
-                          Array.isArray(item.category) &&
-                          item.category.some((c: string) => c.toLowerCase() === "logo")
-                      )}
-                    />
-                  )}
+                {work.linkType?.includes('blender') && (
+                  <WorksGrid
+                    items={gridItems.filter(
+                      (item) =>
+                        Array.isArray(item.category) &&
+                        item.category.some((c) => String(c).toLowerCase() === 'blender')
+                    )}
+                  />
+                )}
 
-
-                </div>
+                {work.linkType?.includes('logo') && (
+                  <WorksGrid
+                    items={gridItems.filter(
+                      (item) =>
+                        Array.isArray(item.category) &&
+                        item.category.some((c) => String(c).toLowerCase() === 'logo')
+                    )}
+                  />
+                )}
               </div>
             </div>
-
           </div>
         </div>
       </div>

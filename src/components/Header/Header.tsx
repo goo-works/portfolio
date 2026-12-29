@@ -110,9 +110,19 @@ export function Header({ isLoaded = true }: HeaderProps) {
                     </div>
 
                     <div className="iconWrapper moonIcon">
-                      <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <svg
+                        className="icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                       </svg>
+
                     </div>
                   </div>
                 </span>
@@ -121,7 +131,7 @@ export function Header({ isLoaded = true }: HeaderProps) {
 
             <div className="flex items-center gap-20">
               <nav className="font-outfit font-bold tracking-wider">
-                <ul className="gap-20 hidden md:flex md:text-[clamp(12px,1.094vw,16px)]">
+               <ul className="hidden md:flex md:gap-8 lg:gap-20 md:text-[clamp(12px,1.5vw,14px)] lg:text-[clamp(14px,1.094vw,16px)]">
                   {navList.map((nav) => (
                     <li key={nav.id}>
                       <Link 
