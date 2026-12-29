@@ -89,7 +89,7 @@ export function BlogDetail() {
     <div className="w-full min-h-screen bg-transparent flex flex-col justify-between">
       <div className="w-full">
         
-        <div className="w-full px-4 pt-4 md:px-8 xl:px-12">
+         <div className="w-full px-2 sm:px-4 pt-4">
           <Header />
         </div>
 
