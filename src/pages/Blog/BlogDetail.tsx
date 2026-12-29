@@ -52,7 +52,7 @@ export function BlogDetail() {
   if (!blog) {
     return (
       <div className="w-full min-h-screen bg-transparent flex flex-col">
-        <div className="w-full px-4 md:px-8 xl:px-12">
+       <div className="w-full px-2 sm:px-4 pt-4">
           <Header />
         </div>
         <div className="w-full flex-1 flex flex-col items-center justify-center py-24 space-y-4 px-4 text-black dark:text-[#F5F5F3]">
