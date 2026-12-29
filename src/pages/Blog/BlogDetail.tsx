@@ -53,7 +53,7 @@ export function BlogDetail() {
     return (
       <div className="w-full min-h-screen bg-transparent flex flex-col">
         <div className="w-full px-4 md:px-8 xl:px-12">
-          <Header isLoaded={isLoaded} />
+          <Header />
         </div>
         <div className="w-full flex-1 flex flex-col items-center justify-center py-24 space-y-4 px-4 text-black dark:text-[#F5F5F3]">
           <p className="text-sm text-neutral-400 dark:text-[#A6ADB5] font-medium">記事が見つかりませんでした。</p>
@@ -89,8 +89,8 @@ export function BlogDetail() {
     <div className="w-full min-h-screen bg-transparent flex flex-col justify-between">
       <div className="w-full">
         
-        <div className="w-full px-4 md:px-8 xl:px-12">
-          <Header isLoaded={isLoaded} />
+        <div className="w-full px-4 pt-4 md:px-8 xl:px-12">
+          <Header />
         </div>
 
         <div className={`w-full px-4 md:px-8 xl:px-12 py-16 md:py-24 transition-opacity ease-in-out duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
@@ -99,13 +99,13 @@ export function BlogDetail() {
             <div className="w-full lg:w-4/12 lg:sticky lg:top-8 space-y-8">
               <div className="space-y-4">
                 <Title
-                  Size="M"
-                  Title={blog.title} 
-                  TitleLanguage="JN"
-                  Text={`投稿日: ${displayDate}`}
+                  size="M"
+                  title={blog.title} 
+                  titleLanguage="JN"
+                  text={`投稿日: ${displayDate}`}
                   date={true}
-                  ButtonText="BACK TO BLOGS" 
-                  Link="/blog"
+                  buttonText="BACK TO BLOGS" 
+                  link="/blog"
                 />
 
                 <div className="flex flex-wrap gap-1.5 pt-2">

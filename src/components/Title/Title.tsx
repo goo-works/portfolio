@@ -1,28 +1,34 @@
 import { Button } from '@/components/Button/Button';
+import { VisibleItem } from '@/components/VisibleItem/VisibleItem';
+import { useInView } from '@/hooks/useInView';
 
 type TitleProps = {
-  Size?: "S" | "M" | "L";
-  Title: string;
-  TitleLanguage?: "EN" | "JN";
-  Text?: string;
+  size?: "S" | "M" | "L";
+  title: string;
+  titleLanguage?: "EN" | "JN";
+  text?: string;
   date?: boolean | null;
-  ButtonText?: string;
-  Link?: string;
+  buttonText?: string;
+  link?: string;
+  color?: "white" | "beige"
 };
 
 export function Title({ 
-  Size = "M", 
-  Title, 
-  TitleLanguage = "EN",
-  Text, 
+  size = "M", 
+  title, 
+  titleLanguage = "EN",
+  text, 
   date = false ,
-  ButtonText,
-  Link
+  buttonText,
+  link,
+  color
 }: TitleProps) {
 
+  const { targetRef, isVisible } = useInView({ threshold: 0.1 });
+
   const getTextSizeClass = () => {
-    if (TitleLanguage === "EN") {
-      switch (Size) {
+    if (titleLanguage === "EN") {
+      switch (size) {
         case "S":
           return "text-base md:text-xl lg:text-2xl";
         case "M":
@@ -31,7 +37,7 @@ export function Title({
           return "text-[8.4rem] md:text-8xl xl:text-[200px] leading-[0.8]";
       }
     } else {
-      switch (Size) {
+      switch (size) {
         case "S":
           return "text-xs md:text-sm lg:text-base font-bold leading-relaxed tracking-wider";
         case "M":
@@ -42,31 +48,41 @@ export function Title({
     }
   };
 
-  const fontClass = TitleLanguage === "EN" ? "font-bebas text-black dark:text-white" : "font-noto text-black dark:text-white";
+  const fontClass = titleLanguage === "EN" ? "font-bebas text-black dark:text-white" : "font-noto text-black dark:text-white";
 
   return (
-    <div className="w-full flex flex-col items-start">
-      <h2 className={`w-full pt-4 whitespace-pre-wrap mb-4 md:mb-6 ${getTextSizeClass()} ${fontClass}`}>
-        {Title}
-      </h2>
+    <div className="w-full flex flex-col items-start" ref={targetRef}>
 
-      {!date && Text && (
-        <p className="w-full text-base text-black dark:text-white font-normal leading-relaxed whitespace-pre-wrap mb-6 md:mb-8 pl-1">
-          {Text}
-        </p>
-      )}
+       <VisibleItem isVisible={isVisible} speed={1} category="text" color={color || "white"}>
 
-      {date && Text && (
-        <p className='text-xs font-semibold text-neutral-400'>
-          {Text}
-        </p>
-      )}
+        <h2 className={`w-full pt-4 whitespace-pre-wrap mb-4 md:mb-6 ${getTextSizeClass()} ${fontClass}`}>
+          {title}
+        </h2>
 
-      {ButtonText && Link && (
-        <div className="pt-2">
-          <Button text={ButtonText} link={Link} />
-        </div>
-      )}
+       </VisibleItem>
+
+        <VisibleItem isVisible={isVisible} speed={2} category="text"  color={color || "white"}>
+
+            {!date && text && (
+              <p className="w-full font-noto text-xs sm:text-sm text-neutral-500 dark:text-white font-normal leading-relaxed whitespace-pre-wrap mb-6 md:mb-8 pl-1">
+                {text}
+              </p>
+            )}
+
+            {date && text && (
+              <p className='font-noto text-xs sm:text-sm text-neutral-500 font-semibold dark:text-white '>
+                {text}
+              </p>
+            )}
+
+            {buttonText && link && (
+              <div className="pt-2">
+                <Button text={buttonText} link={link} />
+              </div>
+            )}
+
+        </VisibleItem>
+
     </div>
   );
 }

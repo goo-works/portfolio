@@ -1,0 +1,106 @@
+.visibleText {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.visibleObject {
+  opacity: 0;
+  -webkit-transform: translateY(20px);
+  transform: translateY(20px);
+  -webkit-transition: opacity 0.6s ease, -webkit-transform 0.6s ease;
+  transition: opacity 0.6s ease, -webkit-transform 0.6s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease, -webkit-transform 0.6s ease;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.content::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 110%;
+  transform: translateX(0%);
+  transition: transform 0.6s ease;
+  z-index: 2;
+}
+
+.visibleText[data-visible="true"] .content::before {
+  transform: translateX(100%);
+}
+
+.visibleText[data-color="beige"] .content::before {
+  background-color: var(--bg-secondary);
+}
+
+.visibleText[data-color="white"] .content::before {
+  background-color: var(--bg);
+}
+
+.visibleObject[data-visible="true"] {
+  opacity: 1;
+  -webkit-transform: translate(0);
+  transform: translate(0);
+}
+
+.visibleText[data-speed="1"] .content::before {
+  transition-delay: 0s;
+}
+
+.visibleText[data-speed="2"] .content::before {
+  transition-delay: 0.3s;
+}
+
+.visibleText[data-speed="3"] .content::before {
+  transition-delay: 0.6s;
+}
+
+.visibleText[data-speed="4"] .content::before {
+  transition-delay: 0.9s;
+}
+
+.visibleText[data-speed="5"] .content::before {
+  transition-delay: 1.2s;
+}
+
+.visibleText[data-speed="6"] .content::before {
+  transition-delay: 1.5s;
+}
+
+.visibleText[data-speed="7"] .content::before {
+  transition-delay: 1.8s;
+}
+
+.visibleObject[data-speed="1"] {
+  transition-delay: 0s;
+}
+
+.visibleObject[data-speed="2"] {
+  transition-delay: 0.3s;
+}
+
+.visibleObject[data-speed="3"] {
+  transition-delay: 0.6s;
+}
+
+.visibleObject[data-speed="4"] {
+  transition-delay: 0.9s;
+}
+
+.visibleObject[data-speed="5"] {
+  transition-delay: 1.2s;
+}
+
+.visibleObject[data-speed="6"] {
+  transition-delay: 1.5s;
+}
+
+.visibleObject[data-speed="7"] {
+  transition-delay: 1.8s;
+}

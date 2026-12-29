@@ -19,6 +19,7 @@ const TOC_INDENT_STYLES: Record<string, { className: string; paddingLeft?: strin
 };
 
 export function WorksDetail() {
+
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -38,7 +39,6 @@ export function WorksDetail() {
   if (!work) {
     return (
       <NotFoundView
-        isLoaded={isLoaded}
         message="お探しの制作実績は、削除されたかURLが変更された可能性があります。"
       />
     );
@@ -49,8 +49,8 @@ export function WorksDetail() {
   return (
     <div className="w-full min-h-screen bg-transparent flex flex-col justify-between">
       <div className="w-full">
-        <div className="w-full px-4 md:px-8 xl:px-12">
-          <Header isLoaded={isLoaded} />
+        <div className="w-full px-4 pt-4 md:px-8 xl:px-12">
+          <Header />
         </div>
 
         <div
@@ -59,7 +59,6 @@ export function WorksDetail() {
           }`}
         >
           <div className="w-full flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
-            {/* 左カラム（タイトル・カテゴリ・目次） */}
             <div className="w-full lg:w-4/12 lg:sticky lg:top-8 space-y-8">
               {work.eyeCatch && (
                 <div className="w-full lg:hidden rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] relative">
@@ -74,13 +73,13 @@ export function WorksDetail() {
 
               <div className="space-y-4">
                 <Title
-                  Size="L"
-                  Title={work.title}
-                  TitleLanguage="JN"
-                  Text={`公開日: ${displayDate}`}
+                  size="L"
+                  title={work.title}
+                  titleLanguage="JN"
+                  text={`公開日: ${displayDate}`}
                   date={true}
-                  ButtonText="BACK TO WORKS"
-                  Link="/"
+                  buttonText="BACK TO WORKS"
+                  link="/"
                 />
 
                 <div className="flex flex-wrap gap-1.5 pt-2">

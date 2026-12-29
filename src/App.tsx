@@ -12,6 +12,7 @@ function ScrollConfig() {
 }
 
 export function App() {
+
   return (
     <UIProvider>
       <BrowserRouter>

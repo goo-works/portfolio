@@ -11,9 +11,10 @@ export function Contact() {
         
         <div className="w-full md:w-6/12 z-20">
           <Title
-            Size="M"
-            Title={"LET’S\nWORK\nTOGETHER."}
-            Text={"お仕事のご相談は\n下記メールにてご連絡ください。"}
+            size="M"
+            title={"LET’S\nWORK\nTOGETHER."}
+            text={"お仕事のご相談は\n下記メールにてご連絡ください。"}
+            color="beige"
           />
 
           <div className="flex gap-6 md:gap-16 xl:gap-24 flex-col md:flex-row mt-8">
@@ -79,8 +80,8 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="absolute bottom-[-80px] right-[-110px] xl:bottom-[-10px] xl:right-[-80px] md:static w-full md:w-6/12 flex justify-center z-10 mt-8 md:mt-0 pointer-events-none">
-          <div className="w-10/12 md:w-8/12 h-auto">
+        <div className="absolute bottom-[-40px] right-[-110px] xl:bottom-[-10px] xl:right-[-80px] md:static w-full md:w-6/12 flex justify-center z-10 mt-8 md:mt-0 pointer-events-none">
+          <div className="w-6/12 md:w-8/12 h-auto">
             <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain" draggable="false" />
           </div>
         </div>

@@ -4,12 +4,14 @@ import { Card } from '@/components/Card/Card';
 import type { WorksContent } from '@/types/works';
 import type { AboutContent } from '@/types/about';
 import 'swiper/css';
+import { VisibleItem } from '@/components/VisibleItem/VisibleItem';
+import { useInView } from '@/hooks/useInView';
 
 type SwiperNavButtonsProps = {
   totalSlides: number;
 }
 
-function SwiperNavButtons({ totalSlides }: SwiperNavButtonsProps) {
+function SwiperNavButtons({ totalSlides }: SwiperNavButtonsProps) { 
   const swiper = useSwiper();
   const snapsCount = swiper.snapGrid ? swiper.snapGrid.length : totalSlides;
   const currentSnapIndex = swiper.snapIndex || 0;
@@ -66,6 +68,7 @@ type CustomSwiperProps =
   | { type: 'B'; items: AboutContent[] };
 
 export function CustomSwiper(props: CustomSwiperProps) {
+  const { targetRef, isVisible } = useInView({ threshold: 0.1 });   
   const { type, items } = props;
   const isTypeA = type === "A";
   const pcSlides = isTypeA ? 2.8 : 1.3;
@@ -78,7 +81,7 @@ export function CustomSwiper(props: CustomSwiperProps) {
   const [, setActiveIndex] = useState<number>(0);
 
   return (
-    <div className="w-full relative">
+    <div className="w-full relative" ref={targetRef}>
       <Swiper
         onSlideChange={(swiper) => {
           setActiveIndex(swiper.realIndex); 
@@ -96,19 +99,32 @@ export function CustomSwiper(props: CustomSwiperProps) {
         }}
       >
 
-        {type === 'B' ? (
-          (items as AboutContent[]).map((item) => (
-            <SwiperSlide key={item.id} className="h-auto">
-              <Card type="B" item={item} />
-            </SwiperSlide>
-          ))
-        ) : (
-          (items as WorksContent[]).map((item) => (
-            <SwiperSlide key={item.id} className="h-auto">
-              <Card type={type} item={item} />
-            </SwiperSlide>
-          ))
-        )}
+        {type === 'B'
+          ? (items as AboutContent[]).slice(0, 8).map((item, index) => (
+              <SwiperSlide key={item.id} className="h-auto">
+                <VisibleItem
+                  isVisible={isVisible}
+                  speed={index}
+                  category="object"
+                  color="white"
+                >
+                  <Card type="B" item={item} />
+                </VisibleItem>
+              </SwiperSlide>
+            ))
+          : (items as WorksContent[]).slice(0, 8).map((item, index) => (
+              <SwiperSlide key={item.id} className="h-auto">
+                <VisibleItem
+                  isVisible={isVisible}
+                  speed={index}
+                  category="object"
+                  color="white"
+                >
+                <Card type={type} item={item} />
+              </VisibleItem>
+              </SwiperSlide>
+            ))}
+
 
         {isTypeA && <SwiperNavButtons totalSlides={items.length} />}
       </Swiper>

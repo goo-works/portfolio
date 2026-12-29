@@ -39,10 +39,10 @@ export function Works() {
         
         <div className="w-full pl-4 md:pl-12 xl:pl-12 lg:w-4/12 lg:pr-4">
           <Title 
-            Size="M"
-            Title={"SELECTED\nWORKS."}
-            Text="制作したプロジェクトの一部をご紹介します。"
-            ButtonText="VIEW MY WORKS"
+            size="M"
+            title={"SELECTED\nWORKS."}
+            text="制作したプロジェクトの一部をご紹介します。"
+            buttonText="VIEW MY WORKS"
           />
         </div>
 

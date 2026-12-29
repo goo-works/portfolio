@@ -62,7 +62,7 @@ export function BlogList() {
       <div className="w-full">
         
         <div className="w-full px-4 md:px-8 xl:px-12">
-          <Header isLoaded={isLoaded} />
+          <Header />
         </div>
 
         <div className={`w-full px-4 md:px-8 xl:px-12 py-16 md:py-24 transition-opacity ease-in-out duration-700 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
@@ -70,10 +70,10 @@ export function BlogList() {
             
             <div className="w-full lg:w-4/12 lg:sticky lg:top-8">
               <Title 
-                Size="L" 
-                Title="BLOG." 
-                TitleLanguage="EN" 
-                Text="最新の投稿一覧" 
+                size="L" 
+                title="BLOG." 
+                titleLanguage="EN" 
+                text="最新の投稿一覧" 
               />
             </div>  
 

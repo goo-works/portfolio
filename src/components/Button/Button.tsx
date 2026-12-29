@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import arrowIconBlack from '@/assets/icons/arrow-icon_black.svg';
 import arrowIconWhite from '@/assets/icons/arrow-icon.svg';
 
-interface ButtonProps {
+type ButtonProps = {
   text: string;
   link: string;
 }
