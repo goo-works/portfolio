@@ -5,6 +5,7 @@ import { BlogList } from '@/pages/Blog/BlogList';
 import { BlogDetail } from '@/pages/Blog/BlogDetail';
 import { WorksDetail } from '@/pages/Works/WorksDetail';
 import { useScrollToHash } from '@/hooks/useScrollToHash';
+import { ScrollToTop } from '@/components/ScrollToTop/ScrollToTop';
 
 function ScrollConfig() {
   useScrollToHash();
@@ -16,6 +17,7 @@ export function App() {
   return (
     <UIProvider>
       <BrowserRouter>
+      <ScrollToTop />
         <ScrollConfig />
         <Routes>
           <Route path="/" element={<Home />} />
