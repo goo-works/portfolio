@@ -40,7 +40,7 @@ export function Card(props: CardProps) {
                     #{cat}
                   </span>
                 ))}
-                {item.category.length > 3 && <span className="text-white/70 text-[clamp(0.85rem,1vw,0.95rem)]">・・・</span>}
+                {item.category.length > 3 && <span className="text-white/70 text-xs">・・・</span>}
               </div>
             )}
             {item.title && (
