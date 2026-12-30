@@ -3,4 +3,5 @@ export interface AboutContent {
   imageSrc: string; 
   title?: string;  
   category?: string[]; 
+  description?: string;
 }

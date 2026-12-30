@@ -13,25 +13,29 @@ const mockDataB = [
     id: "about-5",
     imageSrc: about05,
     title: "Macodes petola",
-    category: ["Photography"]
+    category: ["Photography"],
+    description: "趣味で育てているジュエルオーキッドの一種、マコデス・ペトラです。\nボトルテラリウムの中で湿度や環境を管理しながら、\n独特な葉の模様や日々の成長を楽しんでいます。"
   },
   {
     id: "about-8",
     imageSrc: about08,
     title: "Lepanthes tsubotae",
-    category: ["Photography"]
+    category: ["Photography"],
+    description: "趣味で栽培している、南米エクアドル原産の小型着生ランです。\n希少な原種ランを育てています。"
   },
-    {
+  {
     id: "about-2",
     imageSrc: about02,
     title: "Scindapsus 'Green Diamond'",
-     category: ["Photography"]
+    category: ["Photography"],
+    description: "スキンダプサスの品種、グリーンダイヤモンドです。\n葉の質感や模様が美しいです。"
   },
   {
     id: "about-6",
     imageSrc: about06,
     title: "Amethyst",
-    category: ["Photography"]
+    category: ["Photography"],
+    description: "鉱物や天然石を集めることも好きです。"
   }
 ];
 

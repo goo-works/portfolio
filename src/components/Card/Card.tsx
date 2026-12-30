@@ -10,37 +10,63 @@ type CardProps =
 
 export function Card(props: CardProps) {
   const [isError, setIsError] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   if (props.type === 'B') {
     const { item } = props;
     const shouldShowImage = item.imageSrc && !isError;
 
     return (
-      <div className="group relative bg-neutral-900 aspect-[3/4] rounded-2xl overflow-hidden w-full">
+      <div
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`group relative bg-neutral-900 aspect-[3/4] rounded-2xl overflow-hidden w-full transition-all duration-400 cursor-pointer select-none ${
+          isOpen
+            ? 'rounded-tl-[280px] rounded-tr-[280px] rounded-br-[280px] rounded-bl-2xl'
+            : ""
+        }`}
+      >
         {shouldShowImage ? (
-          <img 
-            src={item.imageSrc} 
-            className="w-full h-full object-cover opacity-90" 
-            alt={item.title || ""} 
-            draggable="false"
-            onError={() => setIsError(true)} 
-          />
+          <div className="w-full h-full scale-110">
+            <img
+              src={item.imageSrc}
+              className="w-full h-full object-cover opacity-90"
+              alt={item.title || ''}
+              draggable="false"
+              data-swiper-parallax="15%"
+              onError={() => setIsError(true)}
+            />
+          </div>
         ) : (
           <div className="w-full h-full flex items-center justify-center text-[clamp(0.85rem,1vw,0.95rem)] font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase bg-neutral-800 dark:bg-[#162230]">
             No Image
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/20 to-transparent opacity-80" />
-        <div className="absolute inset-0 flex flex-col justify-end p-4">
+
+        <div
+          className={`absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/20 to-transparent transition-opacity duration-300 ${
+            isOpen ? 'opacity-0' : 'opacity-80'
+          }`}
+        />
+
+        <div
+          className={`absolute inset-0 flex flex-col justify-end p-4 transition-opacity duration-300 ${
+            isOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+          }`}
+        >
           <div className="space-y-3">
             {item.category && (
               <div className="flex flex-wrap gap-1.5">
                 {item.category.slice(0, 3).map((cat, id) => (
-                  <span key={id} className="text-[10px] font-bold tracking-wider text-white/80 bg-white/10 px-2 py-0.5 rounded backdrop-blur-sm">
+                  <span
+                    key={id}
+                    className="text-[10px] font-bold tracking-wider text-white/80 bg-white/10 px-2 py-0.5 rounded backdrop-blur-sm"
+                  >
                     #{cat}
                   </span>
                 ))}
-                {item.category.length > 3 && <span className="text-white/70 text-xs">・・・</span>}
+                {item.category.length > 3 && (
+                  <span className="text-white/70 text-xs">・・・</span>
+                )}
               </div>
             )}
             {item.title && (
@@ -49,6 +75,26 @@ export function Card(props: CardProps) {
               </h3>
             )}
           </div>
+        </div>
+
+        <div
+          className={`absolute inset-0 z-10 flex flex-col justify-center items-center text-center p-6 bg-neutral-950/55 backdrop-blur-md transition-all duration-300 ${
+            isOpen
+              ? 'opacity-100 pointer-events-auto'
+              : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          {item.title && (
+            <h4 className="font-outfit text-base md:text-lg font-bold text-white mb-3 tracking-tight">
+              {item.title}
+            </h4>
+          )}
+          <p className="text-xs md:text-sm text-white/95 leading-relaxed whitespace-pre-line">
+            {item.description || 'ここに説明テキストが入ります。'}
+          </p>
+          <span className="mt-4 text-[10px] font-outfit tracking-widest uppercase text-white/60">
+            Tap to close
+          </span>
         </div>
       </div>
     );

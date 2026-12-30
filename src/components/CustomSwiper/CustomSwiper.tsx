@@ -4,6 +4,7 @@ import { Card } from '@/components/Card/Card';
 import type { WorksContent } from '@/types/works';
 import type { AboutContent } from '@/types/about';
 import 'swiper/css';
+import { Parallax } from 'swiper/modules'
 import { VisibleItem } from '@/components/VisibleItem/VisibleItem';
 import { useInView } from '@/hooks/useInView';
 
@@ -71,12 +72,14 @@ export function CustomSwiper(props: CustomSwiperProps) {
   const { targetRef, isVisible } = useInView({ threshold: 0.1 });   
   const { type, items } = props;
   const isTypeA = type === "A";
+  const isTypeB = type === "B"; 
   const pcSlides = isTypeA ? 2.8 : 1.3;
   const pcSpace = isTypeA ? 24 : 16;
   const spSlides = isTypeA ? 1.4 : 1.2; 
   const spSpace = 16;
   const beforeSpace = 24;
   const afterSpace = 24;
+  const speed= 800
 
   const [, setActiveIndex] = useState<number>(0);
 
@@ -86,6 +89,9 @@ export function CustomSwiper(props: CustomSwiperProps) {
         onSlideChange={(swiper) => {
           setActiveIndex(swiper.realIndex); 
         }}
+        modules={[Parallax]}
+        parallax={isTypeB} 
+        speed={speed}
         slidesPerView={spSlides}
         spaceBetween={spSpace}
         slidesOffsetBefore={beforeSpace}
