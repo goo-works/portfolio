@@ -66,7 +66,7 @@ export function About() {
                       className="w-full h-full object-cover" 
                     />
                   </div>
-                  <p className="font-outfit font-normal tracking-widest text-[clamp(0.85rem,1vw,0.95rem)] text-left pt-3 w-full text-black">
+                  <p className="font-outfit font-normal tracking-widest text-[clamp(0.85rem,1vw,0.95rem)] text-left pt-3 w-full">
                     UCHIDA NAOKI
                   </p>
                 </div>
