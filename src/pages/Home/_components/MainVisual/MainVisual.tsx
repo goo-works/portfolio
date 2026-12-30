@@ -11,6 +11,17 @@ import monsteraSpImg from '@/assets/modeling/placeholderImage/monstera-mv_sp.png
 
 export type DeviceType = "sp" | "tab" | "pc";
 
+function ModelReadyNotifier({ onReady }: { onReady: () => void }) {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onReady();
+    }, 300); 
+    return () => clearTimeout(timer);
+  }, [onReady]);
+
+  return null;
+}
+
 export function MainVisual() {
   const { targetRef, isVisible } = useInView({ threshold: 0.1 });
   const [device, setDevice] = useState<DeviceType>("pc");
@@ -139,12 +150,6 @@ export function MainVisual() {
                     shadows
                     camera={{ position: [0, 0, 5.5], fov: 40 }}
                     className="w-full h-full"
-                    onCreated={() => {
-                      // モデルの初回レンダリング完了を待ってから切り替え
-                      requestAnimationFrame(() => {
-                        setTimeout(() => setIs3DReady(true), 200);
-                      });
-                    }}
                   >
                     <ambientLight intensity={2} />
                     <spotLight
@@ -171,6 +176,7 @@ export function MainVisual() {
                       >
                         <Suspense fallback={null}>
                           <MonsteraModel scale={getScale()} position={[0, 0, 0]} />
+                          <ModelReadyNotifier onReady={() => setIs3DReady(true)} />
                         </Suspense>
                       </PresentationControls>
                     </group>
