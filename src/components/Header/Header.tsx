@@ -168,7 +168,7 @@ export function Header() {
                   <li
                     key={nav.id}
                     onClick={handleToggle}
-                    className="text-2xl xl:text-3xl dark:text-white hover:translate-x-1 transition-transform ease-in-out duration-200"
+                    className="text-3xl xl:text-4xl dark:text-white hover:translate-x-1 transition-transform ease-in-out duration-200"
                   >
                     <Link to={nav.path} className="cursor-pointer">
                       {nav.name}

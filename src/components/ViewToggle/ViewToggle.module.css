@@ -1,0 +1,63 @@
+
+.viewToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #F0F0F0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover:not(.active) {
+    color: #333;
+  }
+}
+
+.active {
+  background: #FFFFFF;
+  color: #222222;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+:global(.dark) {
+  .viewToggle {
+    background: #101923;
+  }
+
+  .button {
+    color: #7F8995;
+
+    &:hover:not(.active) {
+      color: #D1D5DB;
+    }
+  }
+
+  .active {
+    background: #263647;
+    color: #F5F5F3;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  }
+}

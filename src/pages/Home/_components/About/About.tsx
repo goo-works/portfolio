@@ -82,9 +82,9 @@ export function About() {
                   フロントエンドエンジニア
                 </h3>
                 <p className="font-noto text-xs md:text-sm text-black dark:text-white font-normal leading-relaxed">
-                  Web制作会社で5年間、コーダー・フロントエンドエンジニアとしてサイト制作に携わってきました。<br />
+                  デザイン制作会社で5年間、コーダー・フロントエンドエンジニアとしてサイト制作に携わってきました。<br />
                   デザインの意図を細部まで忠実に再現することを大切にしています。<br />
-                  現在はReactを中心に、デザインと技術の両面から価値ある体験を届けることを目指しています。
+                  現在はReactを中心に、デザインの良さと機能性を兼ね備えた、心地よいUI実装に取り組んでいます。
                 </p>
               </div>
 

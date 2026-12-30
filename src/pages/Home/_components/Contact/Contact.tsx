@@ -3,17 +3,20 @@ import mailIcon from '@/assets/icons/mail-icon.svg';
 import gitIcon from '@/assets/icons/git-icon.svg';
 import arrowIcon from '@/assets/icons/arrow-icon_black.svg';
 import crystalImg from '@/assets/images/crystal.png';
+import { VisibleItem } from '@/components/VisibleItem/VisibleItem';
+import { useInView } from '@/hooks/useInView';
 
 export function Contact() {
+  const { targetRef, isVisible } = useInView({ threshold: 0.1 });  
   return (
-    <div id="contact" className="w-full bg-bg-secondary dark:bg-[#162230] pt-14 pb-4 md:pb-4 md:pt-20 border-b border-neutral-200 dark:border-[#26313D] overflow-hidden transition-colors duration-300">
+    <div id="contact" className="mx-4 bg-bg-secondary dark:bg-[#162230] pt-14 pb-4 md:pb-4 md:pt-20 dark:border-[#26313D] overflow-hidden transition-colors rounded-xl duration-300" ref={targetRef}>
       <div className="w-full px-4 md:px-8 xl:px-12 relative flex flex-col md:flex-row items-start">
         
         <div className="w-full md:w-6/12 z-20">
           <Title
             size="M"
             title={"LET’S\nWORK\nTOGETHER."}
-            text={"お仕事のご相談は\n下記メールにてご連絡ください。"}
+            text={"お仕事やオファーのご相談は\n下記メールにてご連絡ください。"}
             color="beige"
           />
 
@@ -81,9 +84,16 @@ export function Contact() {
         </div>
 
         <div className="absolute bottom-[-40px] right-[-110px] xl:bottom-[-10px] xl:right-[-80px] md:static w-full md:w-6/12 flex justify-center z-10 mt-8 md:mt-0 pointer-events-none">
-          <div className="w-6/12 md:w-8/12 h-auto">
-            <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain" draggable="false" />
-          </div>
+            <div className="w-6/12 md:w-8/12 h-auto">
+              <VisibleItem
+                isVisible={isVisible}
+                speed={3}
+                category="object"
+                color="white"
+              >
+                  <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain" draggable="false" />
+              </VisibleItem>
+            </div>
         </div>
         
       </div>

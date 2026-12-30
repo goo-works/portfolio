@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 import { Title } from '@/components/Title/Title';
 import { Header } from '@/components/Header/Header';
 import { Contact } from '@/pages/Home/_components/Contact/Contact';
+import { Works } from '@/pages/Home/_components/Works/Works';
 import { Loading } from '@/components/Loading/Loading';
 import { WorksGrid } from '@/components/WorksGrid/WorksGrid';
 import { Footer } from '@/components/Footer/Footer';
 import { NotFoundView } from '@/components/NotFoundView/NotFoundView';
 import CustomScrollArea from '@/components/CustomScrollArea/CustomScrollArea';
+import { VisibleItem } from '@/components/VisibleItem/VisibleItem';
 import { useUI } from '@/context/UIContext';
 import { useWorksDetail } from '@/hooks/useWorksDetail';
 
@@ -19,7 +21,6 @@ const TOC_INDENT_STYLES: Record<string, { className: string; paddingLeft?: strin
 };
 
 export function WorksDetail() {
-
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -28,9 +29,14 @@ export function WorksDetail() {
   const { work, gridItems, loading, processedContent, toc, extractedPalettes } = useWorksDetail(id);
 
   useEffect(() => {
+    setIsLoaded(false);
     const timer = setTimeout(() => setIsLoaded(true), 200);
     return () => clearTimeout(timer);
-  }, []);
+  }, [id]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [id]);
 
   if (loading) {
     return <Loading />;
@@ -53,11 +59,7 @@ export function WorksDetail() {
           <Header />
         </div>
 
-        <div
-          className={`w-full px-4 md:px-8 xl:px-12 py-16 md:py-24 transition-opacity ease-in-out duration-700 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
+        <div className="w-full px-4 md:px-8 xl:px-12 pt-16 md:pt-24 pb-16">
           <div className="w-full flex flex-col lg:flex-row gap-12 xl:gap-16 items-start">
             <div className="w-full lg:w-4/12 lg:sticky lg:top-8 space-y-8">
               {work.eyeCatch && (
@@ -98,111 +100,134 @@ export function WorksDetail() {
               </div>
 
               {toc.length > 0 && (
-                <div className="border-t border-neutral-100 dark:border-[#26313D] pt-6 w-full transition-colors">
-                  <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
-                    INDEX
-                  </h3>
-                  <div className="rounded-2xl bg-white dark:bg-[#162230] border border-neutral-100/80 dark:border-[#26313D] w-full overflow-hidden min-h-0 py-2 pr-1 transition-colors">
-                    <CustomScrollArea maxHeight={320}>
-                      <nav className="p-5">
-                        <ul className="space-y-3 text-xs md:text-sm">
-                          {toc.map((item) => {
-                            const styleConfig = TOC_INDENT_STYLES[item.name] || TOC_INDENT_STYLES.h2;
-                            return (
-                              <li
-                                key={item.id}
-                                className={`leading-relaxed ${styleConfig.className}`}
-                                style={{ paddingLeft: styleConfig.paddingLeft }}
-                              >
-                                <Link
-                                  to={`${location.pathname}#${item.id}`}
-                                  className="hover:text-neutral-400 dark:hover:text-[#60a5fa] block transition-colors duration-200"
+                <VisibleItem
+                  isVisible={isLoaded}
+                  category="object"
+                  color="white"
+                  speed={2}
+                >
+                  <div className="border-t border-neutral-100 dark:border-[#26313D] pt-6 w-full transition-colors">
+                    <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                      INDEX
+                    </h3>
+                    <div className="rounded-2xl bg-white dark:bg-[#162230] border border-neutral-100/80 dark:border-[#26313D] w-full overflow-hidden min-h-0 py-2 pr-1 transition-colors">
+                      <CustomScrollArea maxHeight={320}>
+                        <nav className="p-5">
+                          <ul className="space-y-3 text-xs md:text-sm">
+                            {toc.map((item) => {
+                              const styleConfig = TOC_INDENT_STYLES[item.name] || TOC_INDENT_STYLES.h2;
+                              return (
+                                <li
+                                  key={item.id}
+                                  className={`leading-relaxed ${styleConfig.className}`}
+                                  style={{ paddingLeft: styleConfig.paddingLeft }}
                                 >
-                                  {item.name !== 'h2' && '- '} {item.text}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </nav>
-                    </CustomScrollArea>
+                                  <Link
+                                    to={`${location.pathname}#${item.id}`}
+                                    className="hover:text-neutral-400 dark:hover:text-[#60a5fa] block transition-colors duration-200"
+                                  >
+                                    {item.name !== 'h2' && '- '} {item.text}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </nav>
+                      </CustomScrollArea>
+                    </div>
                   </div>
-                </div>
+                </VisibleItem>
               )}
             </div>
 
-            {/* 右カラム（メインコンテンツ） */}
             <div className="w-full lg:w-8/12">
-              <div className="bg-white dark:bg-[#162230] rounded-2xl border border-neutral-100 dark:border-[#26313D] p-6 sm:p-8 md:p-10 xl:p-12 w-full transition-colors duration-300">
-                {work.eyeCatch && (
-                  <div className="w-full hidden lg:block rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] relative">
-                    <img
-                      src={work.eyeCatch.url}
-                      alt={work.title}
-                      className="w-full h-full object-cover"
-                      draggable="false"
-                    />
-                  </div>
-                )}
+              <VisibleItem
+                isVisible={isLoaded}
+                category="object"
+                color="white"
+                speed={3}
+              >
+                <div className="bg-white dark:bg-[#162230] rounded-2xl border border-neutral-100 dark:border-[#26313D] p-6 sm:p-8 md:p-10 xl:p-12 w-full transition-colors duration-300">
+                  {work.eyeCatch && (
+                    <div className="w-full hidden lg:block rounded-xl overflow-hidden border border-neutral-100/60 dark:border-[#26313D] mb-10 aspect-[16/9] relative">
+                      <img
+                        src={work.eyeCatch.url}
+                        alt={work.title}
+                        className="w-full h-full object-cover"
+                        draggable="false"
+                      />
+                    </div>
+                  )}
 
-                {work.linkType?.includes('normal') && (
-                  <>
-                    {extractedPalettes.length > 0 && (
-                      <div className="mb-10 w-full pb-8 border-b border-neutral-100 dark:border-[#26313D]">
-                        <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
-                          COLOR PALETTE
-                        </h3>
-                        <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-4 w-full">
-                          {extractedPalettes.map((palette, i) => (
-                            <div
-                              key={i}
-                              className="flex flex-col items-start bg-bg-secondary dark:bg-[#101923] p-3 rounded-xl border border-neutral-100/40 dark:border-[#26313D] transition-colors"
-                            >
+                  {work.linkType?.includes('normal') && (
+                    <>
+                      {extractedPalettes.length > 0 && (
+                        <div className="mb-10 w-full pb-8 border-b border-neutral-100 dark:border-[#26313D]">
+                          <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                            COLOR PALETTE
+                          </h3>
+                          <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-4 w-full">
+                            {extractedPalettes.map((palette, i) => (
                               <div
-                                className="w-full aspect-square rounded-lg border border-neutral-200/40 dark:border-[#26313D] mb-2"
-                                style={{ backgroundColor: palette.color }}
-                              />
-                              <p className="font-outfit text-[10px] font-black text-black dark:text-[#F5F5F3] truncate w-full tracking-wide uppercase">
-                                {palette.name}
-                              </p>
-                              <p className="font-outfit text-[9px] text-neutral-400 dark:text-[#A6ADB5] font-bold tracking-widest mt-0.5 uppercase">
-                                {palette.color}
-                              </p>
-                            </div>
-                          ))}
+                                key={i}
+                                className="flex flex-col items-start bg-bg-secondary dark:bg-[#101923] p-3 rounded-xl border border-neutral-100/40 dark:border-[#26313D] transition-colors"
+                              >
+                                <div
+                                  className="w-full aspect-square rounded-lg border border-neutral-200/40 dark:border-[#26313D] mb-2"
+                                  style={{ backgroundColor: palette.color }}
+                                />
+                                <p className="font-outfit text-[10px] font-black text-black dark:text-[#F5F5F3] truncate w-full tracking-wide uppercase">
+                                  {palette.name}
+                                </p>
+                                <p className="font-outfit text-[9px] text-neutral-400 dark:text-[#A6ADB5] font-bold tracking-widest mt-0.5 uppercase">
+                                  {palette.color}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      )}
 
-                    <div
-                      className="blog-rich-text w-full"
-                      dangerouslySetInnerHTML={{ __html: processedContent }}
+                      <div
+                        className="blog-rich-text w-full"
+                        dangerouslySetInnerHTML={{ __html: processedContent }}
+                      />
+                    </>
+                  )}
+
+                  {work.linkType?.includes('blender') && (
+                    <WorksGrid
+                      items={gridItems.filter(
+                        (item) =>
+                          Array.isArray(item.category) &&
+                          item.category.some((c) => String(c).toLowerCase() === 'blender')
+                      )}
                     />
-                  </>
-                )}
+                  )}
 
-                {work.linkType?.includes('blender') && (
-                  <WorksGrid
-                    items={gridItems.filter(
-                      (item) =>
-                        Array.isArray(item.category) &&
-                        item.category.some((c) => String(c).toLowerCase() === 'blender')
-                    )}
-                  />
-                )}
-
-                {work.linkType?.includes('logo') && (
-                  <WorksGrid
-                    items={gridItems.filter(
-                      (item) =>
-                        Array.isArray(item.category) &&
-                        item.category.some((c) => String(c).toLowerCase() === 'logo')
-                    )}
-                  />
-                )}
-              </div>
+                  {work.linkType?.includes('logo') && (
+                    <WorksGrid
+                      items={gridItems.filter(
+                        (item) =>
+                          Array.isArray(item.category) &&
+                          item.category.some((c) => String(c).toLowerCase() === 'logo')
+                      )}
+                    />
+                  )}
+                </div>
+              </VisibleItem>
             </div>
           </div>
+        </div>
+
+        <div className="border-t border-neutral-200/60 dark:border-[#26313D]">
+          <Works
+            excludeId={work.id}
+            title={'SELECTED\nWORKS.'}
+            text="制作したプロジェクトの一部をご紹介します。"
+            buttonText="BACK TO TOP"
+            link="/"
+          />
         </div>
       </div>
 
