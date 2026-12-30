@@ -127,8 +127,7 @@ export function MainVisual() {
 
           <div className="w-full aspect-auto md:w-[47%] sp:aspect-square">
             <VisibleItem isVisible={isVisible} speed={7} category="object" color="beige">
-              <div className="absolute bottom-0 right-0 w-full aspect-square shrink-0 h-auto bg-transparent md:static">
-                {/* ① 3D読み込み完了まで表示する静止画プレースホルダー */}
+              <div className="absolute bottom-0 right-0 w-full max-h-[650px] aspect-square shrink-0 h-auto bg-transparent md:static">
                 <img
                   src={placeholderSrc}
                   alt="Monstera 3D Model"
