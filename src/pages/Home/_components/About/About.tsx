@@ -62,7 +62,7 @@ export function About() {
                       className="w-full h-full object-cover" 
                     />
                   </div>
-                  <p className="font-outfit font-normal tracking-widest text-xs text-left pt-3 w-full text-black">
+                  <p className="font-outfit font-normal tracking-widest text-[clamp(0.85rem,1vw,0.95rem)] text-left pt-3 w-full text-black">
                     UCHIDA NAOKI
                   </p>
                 </div>
@@ -81,7 +81,7 @@ export function About() {
                   デザインと技術を大切にする<br />
                   フロントエンドエンジニア
                 </h3>
-                <p className="font-noto text-xs md:text-sm text-black dark:text-white font-normal leading-relaxed">
+                <p className="font-noto text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm text-black dark:text-white font-normal leading-relaxed">
                   デザイン制作会社で5年間、コーダー・フロントエンドエンジニアとしてサイト制作に携わってきました。<br />
                   デザインの意図を細部まで忠実に再現することを大切にしています。<br />
                   現在はReactを中心に、デザインの良さと機能性を兼ね備えた、心地よいUI実装に取り組んでいます。

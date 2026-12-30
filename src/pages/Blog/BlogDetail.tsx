@@ -69,7 +69,7 @@ export function BlogDetail() {
           </p>
           <Link
             to="/blog"
-            className="text-xs font-bold border-b border-black dark:border-[#F5F5F3] pb-0.5 hover:text-neutral-500 dark:hover:text-[#60a5fa] hover:border-neutral-500 dark:hover:border-[#60a5fa] transition-colors"
+            className="text-[clamp(0.85rem,1vw,0.95rem)] font-bold border-b border-black dark:border-[#F5F5F3] pb-0.5 hover:text-neutral-500 dark:hover:text-[#60a5fa] hover:border-neutral-500 dark:hover:border-[#60a5fa] transition-colors"
           >
             ブログ一覧へ戻る
           </Link>
@@ -136,13 +136,13 @@ export function BlogDetail() {
                   speed={2}
                 >
                   <div className="border-t border-neutral-100 dark:border-[#26313D] pt-6 w-full transition-colors">
-                    <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                    <h3 className="font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
                       INDEX
                     </h3>
                     <div className="rounded-2xl bg-white dark:bg-[#162230] border border-neutral-100/80 dark:border-[#26313D] w-full overflow-hidden min-h-0 py-2 pr-1 transition-colors">
                       <CustomScrollArea maxHeight={320}>
                         <nav className="p-5">
-                          <ul className="space-y-3 text-xs md:text-sm">
+                          <ul className="space-y-3 text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm">
                             {toc.map((item) => {
                               let levelClass = 'font-black text-[#222222] dark:text-[#F5F5F3]';
                               let paddingStyle: React.CSSProperties = {};
@@ -189,7 +189,7 @@ export function BlogDetail() {
                 speed={3}
               >
                 <div className="bg-white dark:bg-[#162230] rounded-2xl border border-neutral-100 dark:border-[#26313D] p-6 sm:p-8 md:p-10 xl:p-12 w-full transition-colors duration-300">
-                  <div className="block md:hidden text-xs text-neutral-400 dark:text-[#A6ADB5] font-semibold tracking-wider mb-4 uppercase">
+                  <div className="block md:hidden text-[clamp(0.85rem,1vw,0.95rem)] text-neutral-400 dark:text-[#A6ADB5] font-semibold tracking-wider mb-4 uppercase">
                     POSTED: {displayDate}
                   </div>
                   <div className="w-full">

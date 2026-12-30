@@ -39,7 +39,7 @@ export function Title({
     } else {
       switch (size) {
         case "S":
-          return "text-xs md:text-sm lg:text-base font-bold leading-relaxed tracking-wider";
+          return "text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm lg:text-base font-bold leading-relaxed tracking-wider";
         case "M":
           return "text-xl sm:text-2xl md:text-3xl xl:text-[38px] font-black leading-snug tracking-tight";
         case "L":
@@ -64,13 +64,13 @@ export function Title({
         <VisibleItem isVisible={isVisible} speed={2} category="text"  color={color || "white"}>
 
             {!date && text && (
-              <p className="w-full font-noto text-xs sm:text-sm text-neutral-500 dark:text-white font-normal leading-relaxed whitespace-pre-wrap mb-6 md:mb-8 pl-1">
+              <p className="w-full font-noto text-[clamp(0.85rem,1vw,0.95rem)] sm:text-sm text-neutral-500 dark:text-white font-normal leading-relaxed whitespace-pre-wrap mb-6 md:mb-8 pl-1">
                 {text}
               </p>
             )}
 
             {date && text && (
-              <p className='font-noto text-xs sm:text-sm text-neutral-500 font-semibold dark:text-white '>
+              <p className='font-noto text-[clamp(0.85rem,1vw,0.95rem)] sm:text-sm text-neutral-500 font-semibold dark:text-white '>
                 {text}
               </p>
             )}

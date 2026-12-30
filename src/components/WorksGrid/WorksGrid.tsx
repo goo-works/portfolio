@@ -35,7 +35,7 @@ export function WorksGrid({ items }: WorksGridProps) {
 
   if (!items || items.length === 0) {
     return (
-      <div className="w-full py-12 text-center font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] tracking-widest uppercase">
+      <div className="w-full py-12 text-center font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold text-neutral-400 dark:text-[#A6ADB5] tracking-widest uppercase">
         No Works Found.
       </div>
     );
@@ -111,7 +111,7 @@ export function WorksGrid({ items }: WorksGridProps) {
                     onError={() => handleImageError(item.id)}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] tracking-widest uppercase">
+                  <div className="w-full h-full flex items-center justify-center font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold text-neutral-400 dark:text-[#A6ADB5] tracking-widest uppercase">
                     No Image
                   </div>
                 )}
@@ -135,7 +135,7 @@ export function WorksGrid({ items }: WorksGridProps) {
                     {item.title}
                   </h3>
                   {item.subTitle && (
-                    <p className="mt-1.5 text-xs text-neutral-500 dark:text-[#A6ADB5] leading-relaxed line-clamp-2">
+                    <p className="mt-1.5 text-[clamp(0.85rem,1vw,0.95rem)] text-neutral-500 dark:text-[#A6ADB5] leading-relaxed line-clamp-2">
                       {item.subTitle}
                     </p>
                   )}

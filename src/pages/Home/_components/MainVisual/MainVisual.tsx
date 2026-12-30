@@ -84,7 +84,7 @@ export function MainVisual() {
           <div className="w-full md:w-1/2 flex flex-col justify-between">
             <div className="w-full px-4 pb-8 xl:px-10 xl:pb-10 ">
               <VisibleItem isVisible={isVisible} speed={1} category="text" color="beige">
-                <p className="text-xs md:text-sm text-black dark:text-white tracking-wider uppercase">
+                <p className="text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm text-black dark:text-white tracking-wider uppercase">
                   心地よいデジタル体験を作る
                 </p>
               </VisibleItem>
@@ -113,7 +113,7 @@ export function MainVisual() {
               </h1>
 
               <VisibleItem isVisible={isVisible} speed={6} category="text" color="beige">
-                <p className="text-xs md:text-sm text-black dark:text-white font-normal leading-relaxed max-w-md mt-6 md:mt-8">
+                <p className="text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm text-black dark:text-white font-normal leading-relaxed max-w-md mt-6 md:mt-8">
                   一つひとつのUIやアニメーション、余白にこだわり、<br />
                   ユーザーが自然に使える体験を大切にしています。
                 </p>

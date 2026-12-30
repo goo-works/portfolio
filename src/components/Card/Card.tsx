@@ -26,7 +26,7 @@ export function Card(props: CardProps) {
             onError={() => setIsError(true)} 
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase bg-neutral-800 dark:bg-[#162230]">
+          <div className="w-full h-full flex items-center justify-center text-[clamp(0.85rem,1vw,0.95rem)] font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase bg-neutral-800 dark:bg-[#162230]">
             No Image
           </div>
         )}
@@ -40,7 +40,7 @@ export function Card(props: CardProps) {
                     #{cat}
                   </span>
                 ))}
-                {item.category.length > 3 && <span className="text-white/70 text-xs">・・・</span>}
+                {item.category.length > 3 && <span className="text-white/70 text-[clamp(0.85rem,1vw,0.95rem)]">・・・</span>}
               </div>
             )}
             {item.title && (
@@ -79,7 +79,7 @@ export function Card(props: CardProps) {
                 onError={() => setIsError(true)} 
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-xs font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase bg-bg-secondary dark:bg-[#162230]">
+              <div className="w-full h-full flex items-center justify-center text-[clamp(0.85rem,1vw,0.95rem)] font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase bg-bg-secondary dark:bg-[#162230]">
                 No Image
               </div>
             )}
@@ -94,7 +94,7 @@ export function Card(props: CardProps) {
               </svg>
             </div>
             {item.subTitle && (
-              <p className="text-xs font-medium text-neutral-400 dark:text-[#A6ADB5] truncate">
+              <p className="text-[clamp(0.85rem,1vw,0.95rem)] font-medium text-neutral-400 dark:text-[#A6ADB5] truncate">
                 {item.subTitle}
               </p>
             )}
@@ -118,7 +118,7 @@ export function Card(props: CardProps) {
               onError={() => setIsError(true)} 
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-xs font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase">
+            <div className="w-full h-full flex items-center justify-center text-[clamp(0.85rem,1vw,0.95rem)] font-semibold text-neutral-400 dark:text-[#A6ADB5] tracking-wider uppercase">
               No Image
             </div>
           )}
@@ -130,7 +130,7 @@ export function Card(props: CardProps) {
               {item.title}
             </h3>
             {item.subTitle && (
-              <p className="text-xs md:text-sm text-neutral-400 dark:text-[#D1D5DB] font-medium line-clamp-2 leading-relaxed">
+              <p className="text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm text-neutral-400 dark:text-[#D1D5DB] font-medium line-clamp-2 leading-relaxed">
                 {item.subTitle}
               </p>
             )}
@@ -143,7 +143,7 @@ export function Card(props: CardProps) {
                 return (
                   <span
                     key={id}
-                    className="inline-flex items-center font-outfit px-2.5 py-1 bg-white dark:bg-[#101923] border border-neutral-200/60 dark:border-[#26313D] rounded-md text-neutral-500 dark:text-[#D1D5DB] tracking-wide text-xs font-semibold transition-colors"
+                    className="inline-flex items-center font-outfit px-2.5 py-1 bg-white dark:bg-[#101923] border border-neutral-200/60 dark:border-[#26313D] rounded-md text-neutral-500 dark:text-[#D1D5DB] tracking-wide text-[clamp(0.85rem,1vw,0.95rem)] font-semibold transition-colors"
                   >
                     #{text}
                   </span>

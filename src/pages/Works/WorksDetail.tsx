@@ -107,13 +107,13 @@ export function WorksDetail() {
                   speed={2}
                 >
                   <div className="border-t border-neutral-100 dark:border-[#26313D] pt-6 w-full transition-colors">
-                    <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                    <h3 className="font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
                       INDEX
                     </h3>
                     <div className="rounded-2xl bg-white dark:bg-[#162230] border border-neutral-100/80 dark:border-[#26313D] w-full overflow-hidden min-h-0 py-2 pr-1 transition-colors">
                       <CustomScrollArea maxHeight={320}>
                         <nav className="p-5">
-                          <ul className="space-y-3 text-xs md:text-sm">
+                          <ul className="space-y-3 text-[clamp(0.85rem,1vw,0.95rem)] md:text-sm">
                             {toc.map((item) => {
                               const styleConfig = TOC_INDENT_STYLES[item.name] || TOC_INDENT_STYLES.h2;
                               return (
@@ -163,7 +163,7 @@ export function WorksDetail() {
                     <>
                       {extractedPalettes.length > 0 && (
                         <div className="mb-10 w-full pb-8 border-b border-neutral-100 dark:border-[#26313D]">
-                          <h3 className="font-outfit text-xs font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
+                          <h3 className="font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold text-neutral-400 dark:text-[#A6ADB5] uppercase tracking-widest mb-4">
                             COLOR PALETTE
                           </h3>
                           <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-4 w-full">

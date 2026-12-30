@@ -24,7 +24,7 @@ export function NotFoundView({
           <div className="pl-1 pt-2">
             <Link
               to="/"
-              className="group inline-flex items-center font-outfit text-xs font-bold tracking-widest text-black dark:text-[#F5F5F3] border-b border-black dark:border-[#F5F5F3] pb-1 uppercase transition-colors duration-300 hover:text-neutral-400 dark:hover:text-[#60a5fa] hover:border-neutral-400 dark:hover:border-[#60a5fa]"
+              className="group inline-flex items-center font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold tracking-widest text-black dark:text-[#F5F5F3] border-b border-black dark:border-[#F5F5F3] pb-1 uppercase transition-colors duration-300 hover:text-neutral-400 dark:hover:text-[#60a5fa] hover:border-neutral-400 dark:hover:border-[#60a5fa]"
             >
               BACK TO TOP
               <svg

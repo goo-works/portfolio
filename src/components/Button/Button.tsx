@@ -16,7 +16,7 @@ export function Button({ text, link }: ButtonProps) {
       to={link} 
       className="group inline-flex items-center justify-center gap-2"
     >
-      <span className="font-outfit text-xs font-bold tracking-widest uppercase transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:text-green">
+      <span className="font-outfit text-[clamp(0.85rem,1vw,0.95rem)] font-bold tracking-widest uppercase transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:text-green">
         {text}
       </span>
 

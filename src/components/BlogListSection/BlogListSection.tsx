@@ -105,7 +105,7 @@ export function BlogListSection({ excludeId, maxHeight = 520 }: BlogListSectionP
                     {view === 'card' ? (
                       <>
                         <div className="flex flex-wrap items-center gap-3">
-                          <span className="text-xs font-semibold text-neutral-400 dark:text-[#A6ADB5]">
+                          <span className="text-[clamp(0.85rem,1vw,0.95rem)] font-semibold text-neutral-400 dark:text-[#A6ADB5]">
                             {displayDate}
                           </span>
 
@@ -120,13 +120,13 @@ export function BlogListSection({ excludeId, maxHeight = 520 }: BlogListSectionP
                           {blog.title}
                         </h3>
 
-                        <p className="font-noto text-xs sm:text-sm text-neutral-500 dark:text-[#D1D5DB] font-normal leading-relaxed line-clamp-2">
+                        <p className="font-noto text-[clamp(0.85rem,1vw,0.95rem)] sm:text-sm text-neutral-500 dark:text-[#D1D5DB] font-normal leading-relaxed line-clamp-2">
                           {plainTextContent || '記事の概要がここに表示されます。'}
                         </p>
                       </>
                     ) : (
                       <>
-                        <span className="shrink-0 w-[76px] text-xs font-semibold tabular-nums text-neutral-400 dark:text-[#A6ADB5]">
+                        <span className="shrink-0 w-[76px] text-[clamp(0.85rem,1vw,0.95rem)] font-semibold tabular-nums text-neutral-400 dark:text-[#A6ADB5]">
                           {displayDate}
                         </span>
 
@@ -151,7 +151,7 @@ export function BlogListSection({ excludeId, maxHeight = 520 }: BlogListSectionP
 
       {/* Article Count */}
       <div className="w-full flex justify-end">
-        <div className="mt-2 inline-flex items-center gap-2 border border-neutral-200/60 dark:border-[#26313D] bg-transparent dark:bg-[#162230] rounded px-3.5 py-1 text-xs font-medium text-black dark:text-[#D1D5DB] transition-colors">
+        <div className="mt-2 inline-flex items-center gap-2 border border-neutral-200/60 dark:border-[#26313D] bg-transparent dark:bg-[#162230] rounded px-3.5 py-1 text-[clamp(0.85rem,1vw,0.95rem)] font-medium text-black dark:text-[#D1D5DB] transition-colors">
           <span>合計記事数</span>
           <span className="h-3 w-[1px] bg-gray-300 dark:bg-[#26313D]" />
           <span className="text-sm font-bold text-black dark:text-[#F5F5F3]">
