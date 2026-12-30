@@ -143,7 +143,7 @@ export function Card(props: CardProps) {
                 return (
                   <span
                     key={id}
-                    className="inline-flex items-center font-outfit px-2.5 py-1 bg-white dark:bg-[#101923] border border-neutral-200/60 dark:border-[#26313D] rounded-md text-neutral-500 dark:text-[#D1D5DB] tracking-wide text-[clamp(0.85rem,1vw,0.95rem)] font-semibold transition-colors"
+                    className="inline-flex items-center font-outfit px-2.5 py-1 bg-white dark:bg-[#101923] border border-neutral-200/60 dark:border-[#26313D] rounded-md text-neutral-500 dark:text-[#D1D5DB] tracking-wide text-xs font-semibold transition-colors"
                   >
                     #{text}
                   </span>
