@@ -91,7 +91,7 @@ export function Contact() {
                 category="object"
                 color="white"
               >
-                  <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain" draggable="false" />
+                  <img src={crystalImg} alt="鉱石" className="w-full h-auto object-contain max-h-[400px]" draggable="false" />
               </VisibleItem>
             </div>
         </div>

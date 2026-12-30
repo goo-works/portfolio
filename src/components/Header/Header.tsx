@@ -181,7 +181,7 @@ export function Header() {
 
           <div
             className={`fixed top-8 right-8 xl:top-10 xl:right-10 w-5 h-5 bg-bg-secondary dark:bg-gray-800 rounded-full duration-700 transition-transform z-30 pointer-events-none ${
-              navToggle ? 'scale-[18000%]' : 'scale-0'
+              navToggle ? 'scale-[24000%]' : 'scale-0'
             }`}
           />
         </>
