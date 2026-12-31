@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Title } from '@/components/Title/Title';
 import { Header } from '@/components/Header/Header';
 import { Contact } from '@/pages/Home/_components/Contact/Contact';
