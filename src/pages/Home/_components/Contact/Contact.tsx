@@ -9,7 +9,7 @@ import { useInView } from '@/hooks/useInView';
 export function Contact() {
   const { targetRef, isVisible } = useInView({ threshold: 0.1 });  
   return (
-    <div id="contact" className="mx-4 bg-bg-secondary dark:bg-[#162230] pt-14 pb-4 md:pb-4 md:pt-20 dark:border-[#26313D] overflow-hidden transition-colors rounded-xl duration-300" ref={targetRef}>
+    <div id="contact" className="mx-4 bg-bg-secondary dark:bg-[#162230] pt-14 pb-4 md:pb-8 md:pt-20 dark:border-[#26313D] overflow-hidden transition-colors rounded-xl duration-300" ref={targetRef}>
       <div className="w-full px-4 md:px-8 xl:px-12 relative flex flex-col md:flex-row items-start">
         
         <div className="w-full md:w-6/12 z-20">
@@ -20,7 +20,7 @@ export function Contact() {
             color="beige"
           />
 
-          <div className="flex gap-6 md:gap-16 xl:gap-24 flex-col md:flex-row mt-8">
+          <div className="flex gap-6 md:gap-10 xl:gap-16 flex-col md:flex-row mt-8">
             
             <a 
               href="mailto:web.uchida0041@gmail.com" 
