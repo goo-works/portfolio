@@ -71,9 +71,7 @@ export function MainVisual() {
     }
   };
 
-
   const placeholderSrc = device === "sp" ? monsteraSpImg : monsteraPcImg;
-
 
   return (
     <div className="p-4" ref={targetRef}>
