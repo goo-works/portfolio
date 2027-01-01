@@ -7,7 +7,8 @@
 [data-theme="dark"] { --bg: #101923; --bg-secondary: #101923; --text: #F5F5F3; --text-muted: #D1D5DB; --text-filename: #A6ADB5; --text-code: #f87171; --text-white: #D1D5DB; --accent: #E8B94F; --border: #26313D; --code-bg: #101923; --line-gray: #26313D; --link-color: #60a5fa; --table-stripe: rgba(255, 255, 255, 0.03); --toggle-bg: #344252; }
 
 #root { width: 100%; min-height: 100svh; display: flex; flex-direction: column; box-sizing: border-box; }
-html,body { height: 100dvh; margin: 0; background-color: var(--bg); color: var(--text);   overscroll-behavior: none; touch-action: none;}
+html, body { touch-action: pan-x pan-y; }
+body { margin: 0; background-color: var(--bg); color: var(--text);}
 p { margin: 0; }
 img { border-style: none; pointer-events: none; user-select: none; -webkit-touch-callout: none; -webkit-user-select: none; }
 
